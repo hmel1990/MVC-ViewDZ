@@ -1,0 +1,42 @@
+﻿@model User
+@{
+    var firstUser = ViewData["FirstUser"] as User;
+    var secondUser = ViewData["SecondUser"] as User;
+    var thirdUser = ViewBag.ThirdUser as User;
+    var fourthUser = Model;
+    var users = new List<User> { firstUser, secondUser, thirdUser, fourthUser };
+
+
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Пользователи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <h2 class="text-center mb-4"> Список пользователей</h2>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (var user in users)
+            {
+                if (user != null)
+                {
+                    <div class="col">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">@user.Name</h5>
+                                <p class="card-text">Возраст: <strong>@user.Age</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</body>
+</html>

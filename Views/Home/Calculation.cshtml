@@ -1,0 +1,45 @@
+﻿@model int []
+
+@{
+	var arr1 = ViewData["arr1"] as int[];
+	var arr2 = ViewBag.arr2 as int[];
+	var arr3 = Model;
+    
+    int[][] arrCombined = new int[][] { arr1, arr2, arr3 };
+}
+
+@functions {
+    public int GetSum(int[] arr)
+    {
+        return arr?.Sum() ?? 0;
+    }
+
+    public double GetAverage(int[] arr)
+    {
+        if (arr == null || arr.Length == 0)
+            return 0;
+        return (double)GetSum(arr) / arr.Length;
+    }
+
+    public List<int> GetEvenElements(int[] arr)
+    {
+        return arr?.Where(x => x % 2 == 0).ToList() ?? new List<int>();
+    }
+}
+
+
+<h3>Анализ массивов</h3>
+
+@for (int i = 0; i < arrCombined.Length; i++)
+{
+    var current = arrCombined[i];
+    <div style="margin-bottom: 20px;">
+        <h4>Массив @i</h4>
+        <ul>
+            <li><strong>Содержимое:</strong> @string.Join(", ", current ?? new int[0])</li>
+            <li><strong>Сумма:</strong> @GetSum(current)</li>
+            <li><strong>Среднее арифметическое:</strong> @GetAverage(current)</li>
+            <li><strong>Чётные элементы:</strong> @string.Join(", ", GetEvenElements(current))</li>
+        </ul>
+    </div>
+}
